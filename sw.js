@@ -1,8 +1,8 @@
 'use strict';
 const prefixo = 'agronorte-pesquisa-precos-pwa-';
 const base = new URL(self.registration.scope);
-const cacheAtual = prefixo + encodeURIComponent(base.pathname) + '-2';
-const arquivos = ['/index.html', '/app.css', '/app.js', '/manifest.webmanifest', '/icon-180.png', '/icon-192.png', '/icon-512.png', '/icon-maskable-512.png'].map(p => new URL(p.slice(1), base).href);
+const cacheAtual = prefixo + encodeURIComponent(base.pathname) + '-3';
+const arquivos = ['/index.html', '/app.css', '/app.js?v=3', '/manifest.webmanifest', '/icon-180.png', '/icon-192.png', '/icon-512.png', '/icon-maskable-512.png'].map(p => new URL(p.slice(1), base).href);
 self.addEventListener('install', evento => {
   evento.waitUntil(caches.open(cacheAtual)
     .then(cache => cache.addAll(arquivos.map(url => new Request(url, {cache: 'reload'}))))
@@ -19,7 +19,7 @@ self.addEventListener('activate', evento => {
 self.addEventListener('fetch', evento => {
   const req = evento.request;
   const url = new URL(req.url);
-  if (req.method !== 'GET' || url.origin !== self.location.origin || url.search) return;
+  if (req.method !== 'GET' || url.origin !== self.location.origin) return;
   const chave = url.href === base.href ? new URL('index.html', base).href : url.href;
   if (!arquivos.includes(chave)) return;
   evento.respondWith((async () => {
