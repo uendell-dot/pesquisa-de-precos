@@ -21,16 +21,22 @@
       <h1 id="titulo">Pesquisa de Mercado</h1>
       <p class="descricao">Registre cotações de mercado e compare os preços com as tabelas da Agronorte.</p>
       <div class="acoes">
-        <button class="primaria" id="instalar" hidden>Instalar Pesquisa de Mercado</button>
-        <a class="secundaria" id="abrir" referrerpolicy="no-referrer" href="https://script.google.com/macros/s/AKfycbx9ijzxti5fMJ56c17xKx51RT0jbtzbpRZykMmJDAS95aHZUaPC_-b2ZHlVhJ63k3-w3Q/exec">Abrir portal de precificação</a>
+        <a class="primaria" id="abrir" referrerpolicy="no-referrer" href="https://script.google.com/macros/s/AKfycbx9ijzxti5fMJ56c17xKx51RT0jbtzbpRZykMmJDAS95aHZUaPC_-b2ZHlVhJ63k3-w3Q/exec">Abrir portal de precificação</a>
+        <button class="secundaria" type="button" id="instalar" aria-controls="guia" aria-expanded="false" hidden>Instalar Pesquisa de Mercado</button>
       </div>
       <p id="conexao" role="status" aria-live="polite"></p>
+      <section id="guia" tabindex="-1" aria-label="Instalação no aparelho" hidden>
+        <h2>Instalação no aparelho</h2>
+        <p>Se abriu o link dentro do WhatsApp ou de outro aplicativo, use o menu para abrir esta página no navegador do aparelho.</p>
+        <details id="ajuda-android"><summary>Android</summary><p>Abra esta página no Chrome. No menu ⋮, toque em <strong>Adicionar à tela inicial</strong> e depois em <strong>Instalar</strong>, se disponível.</p></details>
+        <details id="ajuda-ios"><summary>iPhone ou iPad</summary><p>No Safari, toque em <strong>Compartilhar</strong> e em <strong>Adicionar à Tela de Início</strong>. Se aparecer <strong>Abrir como App da Web</strong>, ative e toque em <strong>Adicionar</strong>.</p></details>
+        <details id="ajuda-computador"><summary>Computador</summary><p>Abra esta página no Chrome ou no Edge. Use o ícone de instalação na barra de endereço. Se o aplicativo já estiver instalado, abra <strong>Pesquisa de Mercado</strong> pelo menu de aplicativos do computador.</p></details>
+        <button class="secundaria" type="button" id="fechar">Fechar instruções</button>
+      </section>
+      <details id="ajuda-acesso"><summary>Problemas para entrar?</summary>
+        <p>Se você usa uma conta <strong>@agronorte.net</strong>, abra o <a href="https://script.google.com/a/macros/agronorte.net/s/AKfycbx9ijzxti5fMJ56c17xKx51RT0jbtzbpRZykMmJDAS95aHZUaPC_-b2ZHlVhJ63k3-w3Q/exec">acesso corporativo</a> com essa conta. Para outros e-mails já autorizados, use <strong>Acesso alternativo por e-mail</strong> na entrada do portal.</p>
+      </details>
     </section>
-    <dialog id="guia" aria-labelledby="titulo-guia">
-      <h2 id="titulo-guia">Instalar Pesquisa de Mercado</h2>
-      <ol id="passos"></ol>
-      <form method="dialog"><button class="primaria">Fechar</button></form>
-    </dialog>
   </main>
 </body>
 </html>

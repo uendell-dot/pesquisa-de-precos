@@ -23,4 +23,9 @@ dialog { width: min(calc(100% - 2rem), 26rem); padding: 1.5rem; border: 0; borde
 dialog::backdrop { background: #163529a8; }
 ol { padding-left: 1.4rem; } li { margin-bottom: .55rem; }
 
-#instalar[hidden] + #abrir { background: #175437; border-color: #175437; color: white; }
+#guia { margin-top: 1.2rem; }
+#guia h2 { font-size: 1.25rem; }
+details { margin: .7rem 0; }
+summary { cursor: pointer; color: #175437; font-weight: 600; }
+#ajuda-acesso { margin: 1rem 0 0; }
+#fechar { margin-top: .8rem; }

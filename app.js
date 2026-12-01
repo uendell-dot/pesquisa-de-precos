@@ -1,68 +1,85 @@
 'use strict';
-const el = id => document.getElementById(id);
+
+const botao = document.getElementById('instalar');
+const acesso = document.getElementById('abrir');
+const ajuda = document.getElementById('guia');
+const aviso = document.getElementById('conexao');
 const modoApp = window.matchMedia('(display-mode: standalone)');
-let convite = null;
-let concluiu = false;
-function instalado() {
-  return concluiu || modoApp.matches || navigator.standalone === true;
+const ios = /iPad|iPhone|iPod/i.test(navigator.userAgent) ||
+  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let convite;
+let acabouDeInstalar = false;
+
+function emAplicativo() {
+  return modoApp.matches || navigator.standalone === true;
 }
 function atualizarBotao() {
-  el('instalar').hidden = instalado();
+  botao.hidden = emAplicativo() || acabouDeInstalar;
+  botao.textContent = convite ? 'Instalar Pesquisa de Mercado' :
+    ios ? 'Como instalar no iPhone ou iPad' : 'Opções de instalação';
 }
-function conexao() {
-  el('conexao').textContent = navigator.onLine ? '' : 'Você está sem conexão. Reconecte-se para consultar o portal.';
+function atualizarConexao() {
+  aviso.textContent = navigator.onLine ? '' : 'Você está sem conexão. Reconecte-se para abrir o portal.';
+}
+function mostrarAjuda() {
+  ajuda.hidden = false;
+  botao.setAttribute('aria-expanded', 'true');
+  ajuda.focus();
+}
+function fecharAjuda() {
+  ajuda.hidden = true;
+  botao.setAttribute('aria-expanded', 'false');
 }
 window.addEventListener('beforeinstallprompt', evento => {
   evento.preventDefault();
   convite = evento;
   atualizarBotao();
+  if (!ajuda.hidden) aviso.textContent = 'A instalação está disponível. Toque em Instalar Pesquisa de Mercado.';
 });
 window.addEventListener('appinstalled', () => {
-  concluiu = true;
+  acabouDeInstalar = true;
   convite = null;
-  if (el('guia').open) el('guia').close();
+  fecharAjuda();
   atualizarBotao();
+  aviso.textContent = 'Aplicativo instalado. Você já pode abrir o portal.';
 });
-modoApp.addEventListener('change', atualizarBotao);
-function mostrarGuia() {
-  const ios = /iPad|iPhone|iPod/i.test(navigator.userAgent) ||
-    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  let passos;
-  if (ios) passos = ['Abra esta página no Safari.', 'Toque em Compartilhar e em Adicionar à Tela de Início. Caso necessário, toque em Mais para ver as opções.', 'Se aparecer a opção Abrir como App da Web, ative-a. Toque em Adicionar.'];
-  else if (/Android/i.test(navigator.userAgent)) passos = ['Abra esta página no Chrome.', 'No menu ⋮, toque em Instalar e criar atalho ou Adicionar à tela inicial.', 'Escolha Instalar quando disponível e confirme.'];
-  else passos = ['Abra esta página no Chrome ou no Edge.', 'Use o ícone de instalação na barra de endereço ou procure Instalar no menu do navegador.', 'Confirme a instalação do aplicativo Pesquisa de Mercado.'];
-  const lista = el('passos');
-  lista.replaceChildren();
-  for (const passo of passos) {
-    const item = document.createElement('li');
-    item.textContent = passo;
-    lista.append(item);
+botao.addEventListener('click', async () => {
+  if (!convite) {
+    mostrarAjuda();
+    return;
   }
-  el('guia').showModal();
-}
-el('instalar').addEventListener('click', async () => {
-  if (!convite) return mostrarGuia();
   const evento = convite;
   convite = null;
+  fecharAjuda();
   try {
     await evento.prompt();
-    await evento.userChoice;
+    const escolha = await evento.userChoice;
+    if (escolha.outcome === 'dismissed') {
+      mostrarAjuda();
+      aviso.textContent = 'Instalação cancelada. Você pode continuar pelo botão Abrir portal.';
+    }
   } catch {
-    mostrarGuia();
+    mostrarAjuda();
   }
+  atualizarBotao();
 });
-el('abrir').addEventListener('click', evento => {
-  if (!navigator.onLine) {
-    evento.preventDefault();
-    conexao();
-  }
+document.getElementById('fechar').addEventListener('click', () => {
+  fecharAjuda();
+  botao.focus();
 });
-window.addEventListener('online', conexao);
-window.addEventListener('offline', conexao);
+const android = /Android/i.test(navigator.userAgent);
+document.getElementById(ios ? 'ajuda-ios' : android ? 'ajuda-android' : 'ajuda-computador').open = true;
+if (modoApp.addEventListener) modoApp.addEventListener('change', atualizarBotao);
+else if (modoApp.addListener) modoApp.addListener(atualizarBotao);
+window.addEventListener('online', atualizarConexao);
+window.addEventListener('offline', atualizarConexao);
+atualizarConexao();
+atualizarBotao();
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js').catch(() => {
-    if (navigator.onLine) el('conexao').textContent = 'O acesso sem conexão à tela inicial ficou indisponível.';
+  navigator.serviceWorker.register('./sw.js', {updateViaCache: 'none'}).catch(() => {
+    if (navigator.onLine) aviso.textContent = 'Abra esta página no navegador do aparelho para instalar. O portal está disponível pelo botão acima.';
   });
 }
-atualizarBotao();
-conexao();
+if (emAplicativo() && navigator.onLine && !location.hash) {
+  location.replace(acesso.href);
+}

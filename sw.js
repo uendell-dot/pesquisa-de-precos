@@ -1,10 +1,12 @@
 'use strict';
 const prefixo = 'agronorte-pesquisa-precos-pwa-';
 const base = new URL(self.registration.scope);
-const cacheAtual = prefixo + encodeURIComponent(base.pathname) + '-1';
+const cacheAtual = prefixo + encodeURIComponent(base.pathname) + '-2';
 const arquivos = ['/index.html', '/app.css', '/app.js', '/manifest.webmanifest', '/icon-180.png', '/icon-192.png', '/icon-512.png', '/icon-maskable-512.png'].map(p => new URL(p.slice(1), base).href);
 self.addEventListener('install', evento => {
-  evento.waitUntil(caches.open(cacheAtual).then(cache => cache.addAll(arquivos.map(url => new Request(url, {cache: 'reload'})))));
+  evento.waitUntil(caches.open(cacheAtual)
+    .then(cache => cache.addAll(arquivos.map(url => new Request(url, {cache: 'reload'}))))
+    .then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', evento => {
   evento.waitUntil((async () => {
