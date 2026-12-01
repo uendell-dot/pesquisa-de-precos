@@ -1,0 +1,26 @@
+:root { color-scheme: light; font: 100%/1.55 "Segoe UI", system-ui, sans-serif; color: #18382c; background: #f1f5f2; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+main { min-height: 100vh; min-height: 100svh; padding: 1.25rem; display: grid; place-items: center; background: linear-gradient(145deg, #e5eee7 0%, #f7f9f6 65%); }
+.painel { width: min(100%, 29rem); padding: clamp(1.5rem, 6vw, 3rem); background: white; border: 1px solid #d5dfd6; border-radius: 1.5rem; box-shadow: 0 1rem 4rem #153c2a12; }
+.marca { border-radius: 1rem; display: block; }
+.empresa { color: #366247; font-weight: 650; margin: 1.4rem 0 .2rem; }
+h1, h2 { color: #133a2e; line-height: 1.1; }
+h1 { font-size: clamp(2.2rem, 8vw, 3.4rem); letter-spacing: -.05em; margin: 0; }
+h2 { margin-top: 0; }
+.descricao { color: #495e51; margin: .85rem 0 1.65rem; }
+.acoes { display: grid; gap: .65rem; }
+a, button { font: inherit; }
+button { cursor: pointer; }
+.primaria, .secundaria { min-height: 2.85rem; padding: .65rem 1rem; display: grid; place-items: center; text-decoration: none; font-weight: 650; border-radius: .65rem; text-align: center; }
+.primaria { background: #175437; color: white; border: 1px solid #175437; }
+.secundaria { background: white; color: #175437; border: 1px solid #9fb7a8; }
+:focus-visible { outline: 3px solid #2472bc; outline-offset: 3px; }
+#conexao { font-size: .95rem; color: #78470e; margin: 1rem 0 0; }
+#conexao:empty { display: none; }
+dialog { width: min(calc(100% - 2rem), 26rem); padding: 1.5rem; border: 0; border-radius: 1rem; color: #18382c; }
+dialog::backdrop { background: #163529a8; }
+ol { padding-left: 1.4rem; } li { margin-bottom: .55rem; }
+
+#instalar[hidden] + #abrir { background: #175437; border-color: #175437; color: white; }

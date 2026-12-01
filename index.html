@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#133a2e">
+  <meta name="description" content="Portal de Precificação da Agronorte. Registre cotações e consulte os resultados da pesquisa de mercado.">
+  <meta name="apple-mobile-web-app-title" content="Pesquisa de Mercado">
+  <title>Pesquisa de Mercado · Agronorte</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-180.png">
+  <link rel="stylesheet" href="./app.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main id="inicio">
+    <section class="painel" aria-labelledby="titulo">
+      <img class="marca" src="./icon-192.png" width="72" height="72" alt="">
+      <p class="empresa">Agronorte</p>
+      <h1 id="titulo">Pesquisa de Mercado</h1>
+      <p class="descricao">Registre cotações de mercado e compare os preços com as tabelas da Agronorte.</p>
+      <div class="acoes">
+        <button class="primaria" id="instalar" hidden>Instalar Pesquisa de Mercado</button>
+        <a class="secundaria" id="abrir" referrerpolicy="no-referrer" href="https://script.google.com/macros/s/AKfycbx9ijzxti5fMJ56c17xKx51RT0jbtzbpRZykMmJDAS95aHZUaPC_-b2ZHlVhJ63k3-w3Q/exec">Abrir portal de precificação</a>
+      </div>
+      <p id="conexao" role="status" aria-live="polite"></p>
+    </section>
+    <dialog id="guia" aria-labelledby="titulo-guia">
+      <h2 id="titulo-guia">Instalar Pesquisa de Mercado</h2>
+      <ol id="passos"></ol>
+      <form method="dialog"><button class="primaria">Fechar</button></form>
+    </dialog>
+  </main>
+</body>
+</html>
