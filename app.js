@@ -1,7 +1,6 @@
 'use strict';
 
 const botao = document.getElementById('instalar');
-const acesso = document.getElementById('abrir');
 const ajuda = document.getElementById('guia');
 const aviso = document.getElementById('conexao');
 const modoApp = window.matchMedia('(display-mode: standalone)');
@@ -56,7 +55,7 @@ botao.addEventListener('click', async () => {
     const escolha = await evento.userChoice;
     if (escolha.outcome === 'dismissed') {
       mostrarAjuda();
-      aviso.textContent = 'Instalação cancelada. Você pode continuar pelo botão Abrir portal.';
+      aviso.textContent = 'Instalação cancelada. Você pode continuar usando um dos botões de entrada.';
     }
   } catch {
     mostrarAjuda();
@@ -80,6 +79,20 @@ if ('serviceWorker' in navigator) {
     if (navigator.onLine) aviso.textContent = 'Abra esta página no navegador do aparelho para instalar. O portal está disponível pelo botão acima.';
   });
 }
-if (emAplicativo() && navigator.onLine && !location.hash) {
-  location.replace(acesso.href);
+// No iOS a pessoa escolhe a conta antes de sair do app para o Google.
+// Nos demais aparelhos, o ícone pode reabrir a última entrada escolhida.
+const portas = ['abrir', 'externo'];
+const chaveAcesso = 'agronorte.pesquisa.acesso';
+for (const id of portas) {
+  document.getElementById(id).addEventListener('click', () => {
+    try { localStorage.setItem(chaveAcesso, id); } catch { /* Navegação privada. */ }
+  });
+}
+if (location.hash === '#instalar') {
+  if (emAplicativo()) aviso.textContent = 'O aplicativo já está instalado. Escolha como entrar.';
+  else if (ios) mostrarAjuda();
+} else if (emAplicativo() && !ios && navigator.onLine && !location.hash) {
+  let ultimaEntrada;
+  try { ultimaEntrada = localStorage.getItem(chaveAcesso); } catch { /* Use os botões. */ }
+  if (portas.includes(ultimaEntrada)) location.replace(document.getElementById(ultimaEntrada).href);
 }
